@@ -1,0 +1,324 @@
+﻿<!doctype html>
+<html lang="en" oncontextmenu="return false">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | Aurora</title>
+    <meta name="description" content="Aurora is a calm, multimodal desktop AI workbench by Narotech Studio with live screen vision, natural voice, guided browser actions, and local API freedom." />
+    <link rel="canonical" href="https://narotechindia-code.github.io/aurora-releases/" />
+    <meta property="og:title" content="Aurora â€” Desktop AI Workbench by Narotech Studio" />
+    <meta property="og:description" content="Bring your own cloud or local AI models into one fluid desktop workspace with live vision, voice, browser highlights, and terminal tabs." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/apple-touch-icon.png" />
+    <link rel="icon" href="./assets/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Volumetric Depth-of-Field Aurora Sky -->
+    <div class="sky-stage" aria-hidden="true">
+      <div class="starfield starfield--far"></div>
+      <div class="starfield"></div>
+      <div class="aurora-layer aurora-layer--far"></div>
+      <div class="aurora-layer aurora-layer--mid"></div>
+      <div class="aurora-layer aurora-layer--ribbon"></div>
+      <div class="aurora-vignette"></div>
+    </div>
+
+    <div class="site-wrap">
+      <header class="site-header">
+        <div class="container nav-bar">
+          <a href="./" class="brand-link" aria-label="Aurora home">
+            <img src="./assets/aurora-logo.png" alt="Aurora logo" width="34" height="34" class="brand-logo" />
+            <span>Aurora</span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#capabilities" class="nav-link">Capabilities</a>
+            <a href="#download" class="nav-link">Download</a>
+            <a href="./releases.html" class="nav-link">Releases</a>
+            <a href="mailto:contact@narotech.in" class="btn btn-glass">Contact</a>
+          </nav>
+
+          <details class="mobile-menu">
+            <summary aria-label="Toggle navigation menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </summary>
+            <div class="mobile-menu-panel">
+              <a href="#capabilities" class="nav-link">Capabilities</a>
+              <a href="#download" class="nav-link">Download</a>
+              <a href="./releases.html" class="nav-link">Releases</a>
+              <a href="mailto:contact@narotech.in" class="nav-link">Contact</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="container">
+            <div class="beta-pill">
+              <span class="beta-dot" aria-hidden="true"></span>
+              <span>Early Beta Release</span>
+            </div>
+
+            <h1>
+              Your desktop, guided with <span class="hero-gradient">living light.</span>
+            </h1>
+
+            <p class="hero-lead">
+              Aurora brings chat, live screen understanding, voice conversations, an interactive browser with a visible AI cursor, code review diffs, and multi-tab shell control into one calm desktop workspace.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe"
+                data-beta-download
+                data-download-url="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe"
+                class="btn btn-primary"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" />
+                </svg>
+                <span>Download for Windows</span>
+              </a>
+              <a href="mailto:contact@narotech.in" class="btn btn-glass">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+                <span>Contact Us</span>
+              </a>
+            </div>
+
+            <p class="hero-meta">
+              Windows installer Â· <span data-size="windows-setup">Latest Beta</span> Â· Bring your own cloud or local API keys
+            </p>
+
+            <!-- Depth-of-Field Floating Workbench Preview -->
+            <div class="stage-showcase" aria-label="Aurora workspace preview">
+              <div class="stage-glow" aria-hidden="true"></div>
+              <div class="stage-frame">
+                <div class="stage-topbar">
+                  <div class="stage-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="size-chip">Aurora Desktop Workbench</span>
+                </div>
+                <div class="stage-grid">
+                  <div class="stage-pane">
+                    <div class="stage-pane-label">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M9 12l2 2 4-4" />
+                      </svg>
+                      <span>Live Guidance</span>
+                    </div>
+                    <div class="stage-bubble">Open the page, scroll to the pricing section, and highlight the key details.</div>
+                    <p class="stage-reply">
+                      Navigating smoothly beside this conversation. I scrolled down to bring the target section into view and framed it with a glowing highlight box so you can verify everything directly.
+                    </p>
+                  </div>
+                  <div class="stage-pane">
+                    <div class="stage-browser-bar">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="5" y="11" width="14" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 018 0v4" />
+                      </svg>
+                      <span>Inbuilt Interactive Browser</span>
+                    </div>
+                    <div class="stage-neon-demo">
+                      <span class="stage-neon-tag">Highlighted Target</span>
+                      Aurora glides an animated cursor across the page, scrolls smoothly, clicks controls with visual ripples, and frames text directly inside your workspace.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <svg class="horizon-svg" viewBox="0 0 1200 120" fill="none" aria-hidden="true">
+                <path d="M0 94L115 62L240 84L370 42L510 78L660 28L820 72L975 46L1105 76L1200 54V120H0V94Z" fill="rgba(2, 4, 10, 0.9)" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section id="capabilities" class="section">
+          <div class="container">
+            <div class="section-head reveal">
+              <div class="section-eyebrow">Capabilities</div>
+              <h2>Built for real work beside you</h2>
+              <p>Connect your preferred cloud or local endpoints and stay in complete control of what Aurora sees, hears, and does.</p>
+            </div>
+
+            <div class="features-grid">
+              <article class="feature-card reveal">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
+                  </svg>
+                </div>
+                <h3>Animated Browser Control</h3>
+                <p>Watch Aurora open pages, move a glowing cursor, scroll smoothly, click controls with ripples, and highlight matching text directly beside your chat.</p>
+              </article>
+
+              <article class="feature-card reveal">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" />
+                    <path d="M8 21h8M12 17v4" />
+                  </svg>
+                </div>
+                <h3>Screen Share &amp; Neon Boxes</h3>
+                <p>Share your display safely while drawing bright neon callout boxes on top of your desktop, paired with a floating pause and emergency stop pill.</p>
+              </article>
+
+              <article class="feature-card reveal">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="2" width="6" height="12" rx="3" />
+                    <path d="M5 10a7 7 0 0014 0M12 17v5M8 22h8" />
+                  </svg>
+                </div>
+                <h3>Inline Live Voice</h3>
+                <p>Speak naturally with live microphone selection, device testing, local speech fallback, and instant interruption right above the message input.</p>
+              </article>
+
+              <article class="feature-card reveal">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+                  </svg>
+                </div>
+                <h3>Code Review &amp; Multi-Tab Shell</h3>
+                <p>Browse project files that refresh automatically, inspect line-by-line diffs before applying changes, and keep multiple interactive terminal tabs running.</p>
+              </article>
+
+              <article class="feature-card reveal">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                    <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+                  </svg>
+                </div>
+                <h3>Your APIs, Your Privacy</h3>
+                <p>Plug in cloud or local model servers, fetch models and vendor logos dynamically, toggle which models appear, and keep keys encrypted on your device.</p>
+              </article>
+
+              <article class="feature-card reveal">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </div>
+                <h3>Explicit Control &amp; Safety</h3>
+                <p>Desktop input control starts off by default. Arm it explicitly when needed and press Esc anytime while active for an immediate full stop.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="download" class="section">
+          <div class="container">
+            <div class="download-panel reveal">
+              <div class="download-copy">
+                <h2>Ready to try Aurora Beta?</h2>
+                <p>
+                  Download the Windows setup installer. Running a newer installer updates Aurora cleanly in place, refreshes your desktop shortcut, and keeps your local chats and settings intact.
+                </p>
+              </div>
+              <div class="download-actions">
+                <a
+                  href="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe"
+                  data-beta-download
+                  data-download-url="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe"
+                  class="btn btn-primary"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" />
+                  </svg>
+                  <span>Download Aurora Beta</span>
+                </a>
+                <span class="size-chip">Installer size: <span data-size="windows-setup">Available on release</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-primary">
+            <div>Aurora - 2026 - By <a href="https://narotech.in" target="_blank" rel="noopener noreferrer">Narotech Studio</a></div>
+            <div><a href="mailto:contact@narotech.in">contact@narotech.in</a></div>
+          </div>
+          <div class="footer-socials" aria-label="Narotech Studio social links">
+            <a href="https://x.com/Narotech_in" target="_blank" rel="noopener noreferrer" aria-label="X" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21l-6.02 6.88L22 22h-5.48l-4.29-5.61L7.32 22H4.56l6.44-7.36L2 2h5.62l3.88 5.13L18.244 2zm-.96 18h1.53L6.86 3.88H5.22L17.284 20z" /></svg>
+            </a>
+            <a href="https://www.instagram.com/narotech.in" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+            </a>
+            <a href="https://www.threads.com/@narotech.in" target="_blank" rel="noopener noreferrer" aria-label="Threads" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12c0-4.5-3.1-7.5-7-7.5S5 7.5 5 12s3.1 7.5 7 7.5c2.2 0 4-.7 5.3-1.9M15 11.2c-.3-1.8-1.4-2.8-3.1-2.8-1.6 0-2.7.9-2.9 2.3-.2 1.8 1.2 2.9 3.6 3.1 2.2.2 3.5 1.2 3.4 2.9-.1 1.6-1.5 2.7-3.4 2.7-1.6 0-2.8-.6-3.4-1.6" /></svg>
+            </a>
+            <a href="https://youtube.com/@narotechofc" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.46-5.58a2.9 2.9 0 00-2.04-2.04C18.77 3.92 12 3.92 12 3.92s-6.77 0-8.5.46A2.9 2.9 0 001.46 6.42C1 8.15 1 12 1 12s0 3.85.46 5.58a2.9 2.9 0 002.04 2.04c1.73.46 8.5.46 8.5.46s6.77 0 8.5-.46a2.9 2.9 0 002.04-2.04C23 15.85 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z" /></svg>
+            </a>
+            <a href="https://github.com/narotechindia-code" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.22c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.35 9.35 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0022 12.22C22 6.58 17.52 2 12 2z" /></svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Semantic Beta & Unfinished Warning Dialog -->
+    <div id="beta-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="beta-title" aria-hidden="true" data-open="false">
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <div class="modal-title-wrap">
+            <span class="modal-warn-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 9v4m0 4h.01" />
+                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              </svg>
+            </span>
+            <h2 id="beta-title">Beta &amp; Unfinished Build</h2>
+          </div>
+          <button type="button" id="beta-close" class="icon-close" aria-label="Close warning">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <p>
+          You are about to download an early <strong>Beta &amp; unfinished</strong> version of Aurora. Please review before installing:
+        </p>
+
+        <ul class="modal-list">
+          <li>Features, voice accuracy, and visual polish are actively evolving.</li>
+          <li>You may encounter rough edges, incomplete workflows, or unexpected behavior.</li>
+          <li>Always review automated actions before approving them on important files or accounts.</li>
+          <li>Report bugs or feedback directly to <a href="mailto:contact@narotech.in">contact@narotech.in</a>.</li>
+        </ul>
+
+        <div class="modal-actions">
+          <button type="button" id="beta-cancel" class="btn btn-glass">Cancel</button>
+          <a
+            id="beta-confirm-download"
+            href="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe"
+            class="btn btn-warn"
+          >
+            I Understand â€” Download Beta
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
