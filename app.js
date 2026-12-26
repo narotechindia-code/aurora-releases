@@ -5,31 +5,173 @@ document.addEventListener("contextmenu", function (e) {
 });
 
 (function () {
-  // 1. Cinematic Scroll Choreography (progress rail, hero parallax/depth-of-field, smooth reveals)
+  // 1. Hollywood-Grade Scroll Choreography (zoom-in entries, zoom-out exits, 3D perspective tilts, sticky scenes)
   const progressBar = document.getElementById("scroll-progress");
   const heroInner = document.querySelector(".hero-cinematic");
+  const manifestoScene = document.querySelector(".manifesto-scene");
+  const manifestoInner = document.querySelector('[data-cinema="manifesto"]');
+  const chapterEls = Array.from(document.querySelectorAll('[data-cinema="chapter"]'));
+  const finaleScene = document.querySelector('[data-cinema="finale"]');
+  const finaleInner = finaleScene ? finaleScene.querySelector(".finale-inner") : null;
+  const finalePortal = finaleScene ? finaleScene.querySelector(".finale-portal") : null;
+  const sceneDots = Array.from(document.querySelectorAll(".scene-dot"));
   const reducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function onScrollChoreography() {
+  function clamp01(v) {
+    return v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = clamp01((x - edge0) / (edge1 - edge0));
+    return t * t * (3 - 2 * t);
+  }
+
+  let rafPending = false;
+  function applyCinemaFrame() {
+    rafPending = false;
+    const vh = window.innerHeight || 1;
     const sy = window.scrollY;
-    const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.min(1, Math.max(0, sy / maxS));
+    const maxS = Math.max(1, document.documentElement.scrollHeight - vh);
+    const totalRatio = clamp01(sy / maxS);
+
     if (progressBar) {
-      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      progressBar.style.transform = "scaleX(" + totalRatio.toFixed(4) + ")";
     }
-    if (heroInner && !reducedMotion) {
-      const heroProgress = Math.min(1, Math.max(0, sy / (window.innerHeight * 0.85)));
+
+    if (reducedMotion) return;
+
+    // Scene 0: Hero zooms OUT smoothly with perspective push & lens blur on exit
+    if (heroInner) {
+      const hp = clamp01(sy / (vh * 0.92));
+      const scale = 1 - hp * 0.22;
+      const ty = hp * -95;
+      const rx = hp * 11;
+      const op = clamp01(1 - hp * 1.18);
+      const bl = hp > 0.05 ? hp * 11 : 0;
       heroInner.style.transform =
-        "translate3d(0, " + (heroProgress * -58).toFixed(1) + "px, 0) scale(" + (1 - heroProgress * 0.08).toFixed(3) + ")";
-      heroInner.style.opacity = (1 - heroProgress * 1.1).toFixed(3);
-      heroInner.style.filter = heroProgress > 0.04 ? "blur(" + (heroProgress * 6).toFixed(1) + "px)" : "none";
+        "translate3d(0," + ty.toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ") rotateX(" + rx.toFixed(2) + "deg)";
+      heroInner.style.opacity = op.toFixed(3);
+      heroInner.style.filter = bl > 0.2 ? "blur(" + bl.toFixed(1) + "px)" : "none";
+    }
+
+    // Scene 1: Sticky Manifesto zooms IN sharply, holds crisp, then zooms OUT past camera
+    if (manifestoScene && manifestoInner) {
+      const r = manifestoScene.getBoundingClientRect();
+      const span = Math.max(1, r.height - vh);
+      const p = clamp01(-r.top / span); // 0 when stuck at top, 1 leaving
+      const enter = smoothstep(0.0, 0.36, p);
+      const exit = smoothstep(0.66, 1.0, p);
+      const scale = 0.74 + enter * 0.28 + exit * 0.26;
+      const op = enter * (1 - exit);
+      const blur = (1 - enter) * 12 + exit * 10;
+      const track = (1 - enter) * 0.08 - exit * 0.02;
+      manifestoInner.style.transform = "scale(" + scale.toFixed(3) + ")";
+      manifestoInner.style.opacity = op.toFixed(3);
+      manifestoInner.style.filter = blur > 0.25 ? "blur(" + blur.toFixed(1) + "px)" : "none";
+      manifestoInner.style.letterSpacing = track.toFixed(3) + "em";
+    }
+
+    // Scene 2: Chapters perform alternating 3D perspective zoom-in, tilt, and zoom-out exit
+    chapterEls.forEach(function (ch) {
+      const r = ch.getBoundingClientRect();
+      // p = 0 when entering bottom of viewport, 0.5 centered, 1 exiting top
+      const p = clamp01((vh - r.top) / (vh + r.height));
+      const enter = smoothstep(0.05, 0.42, p);
+      const exit = smoothstep(0.68, 0.98, p);
+      const vis = enter * (1 - exit * 0.85);
+      const dir = ch.getAttribute("data-dir") || "left";
+      const copy = ch.querySelector(".chapter-copy");
+      const visual = ch.querySelector(".chapter-visual");
+      const idxEl = ch.querySelector(".chapter-index");
+      const blurVal = (1 - enter) * 9 + exit * 6;
+
+      if (copy) {
+        const slideX =
+          dir === "left"
+            ? (1 - enter) * -60 + exit * -26
+            : dir === "right"
+              ? (1 - enter) * 60 + exit * 26
+              : 0;
+        const slideY = dir === "zoom" ? (1 - enter) * 55 - exit * 40 : (1 - enter) * 26 - exit * 26;
+        const sc = 0.92 + enter * 0.08 - exit * 0.05;
+        copy.style.transform =
+          "translate3d(" + slideX.toFixed(1) + "px," + slideY.toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+        copy.style.opacity = vis.toFixed(3);
+        copy.style.filter = blurVal > 0.25 ? "blur(" + blurVal.toFixed(1) + "px)" : "none";
+      }
+
+      if (visual) {
+        const ry =
+          dir === "left"
+            ? (1 - enter) * -22 + exit * 10
+            : dir === "right"
+              ? (1 - enter) * 22 - exit * 10
+              : 0;
+        const rx = dir === "zoom" ? (1 - enter) * 18 - exit * 10 : (1 - enter) * 6 - exit * 6;
+        const sc = 0.78 + enter * 0.22 - exit * 0.09;
+        const ty = (1 - enter) * 64 - exit * 48;
+        visual.style.transform =
+          "perspective(1200px) translate3d(0," + ty.toFixed(1) + "px,0) rotateY(" + ry.toFixed(2) + "deg) rotateX(" + rx.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+        visual.style.opacity = vis.toFixed(3);
+        visual.style.filter = blurVal > 0.25 ? "blur(" + (blurVal * 0.85).toFixed(1) + "px)" : "none";
+      }
+
+      if (idxEl) {
+        idxEl.style.opacity = (vis * 0.95).toFixed(3);
+        idxEl.style.transform = "translate3d(0," + ((1 - enter) * 32 - exit * 24).toFixed(1) + "px,0)";
+      }
+    });
+
+    // Scene 3: Finale performs a zoom-OUT arrival with expanding luminous portal halo
+    if (finaleScene && finaleInner) {
+      const r = finaleScene.getBoundingClientRect();
+      const fp = clamp01((vh - r.top) / (vh * 1.15));
+      const enter = smoothstep(0.08, 0.7, fp);
+      const scale = 1.2 - enter * 0.2;
+      const blur = (1 - enter) * 10;
+      finaleInner.style.transform = "scale(" + scale.toFixed(3) + ") translate3d(0," + ((1 - enter) * 36).toFixed(1) + "px,0)";
+      finaleInner.style.opacity = enter.toFixed(3);
+      finaleInner.style.filter = blur > 0.25 ? "blur(" + blur.toFixed(1) + "px)" : "none";
+      if (finalePortal) {
+        finalePortal.style.transform = "scale(" + (0.65 + enter * 0.45).toFixed(3) + ")";
+        finalePortal.style.opacity = (0.35 + enter * 0.65).toFixed(3);
+      }
+    }
+
+    // Highlight active dot in right-edge Scene Navigator Rail
+    if (sceneDots.length > 0) {
+      let bestId = "top";
+      let bestDist = Infinity;
+      sceneDots.forEach(function (dot) {
+        const id = dot.getAttribute("data-scene-target");
+        const el = id ? document.getElementById(id) : null;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const dist = Math.abs(rect.top + Math.min(rect.height, vh) * 0.35 - vh * 0.45);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestId = id;
+        }
+      });
+      sceneDots.forEach(function (dot) {
+        dot.classList.toggle("is-active", dot.getAttribute("data-scene-target") === bestId);
+      });
     }
   }
-  window.addEventListener("scroll", onScrollChoreography, { passive: true });
-  onScrollChoreography();
 
-  // Cross-browser smooth scroll reveal via IntersectionObserver
+  function scheduleCinema() {
+    if (!rafPending) {
+      rafPending = true;
+      window.requestAnimationFrame(applyCinemaFrame);
+    }
+  }
+
+  window.addEventListener("scroll", scheduleCinema, { passive: true });
+  window.addEventListener("resize", scheduleCinema, { passive: true });
+  applyCinemaFrame();
+
+  // Keep .reveal working cleanly on releases.html & non-scene elements
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reducedMotion) {
     const io = new IntersectionObserver(
@@ -41,7 +183,7 @@ document.addEventListener("contextmenu", function (e) {
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.14 }
     );
     revealItems.forEach(function (el) { io.observe(el); });
   } else {

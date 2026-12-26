@@ -361,16 +361,41 @@ img {
 }
 
 .hero-cinematic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   will-change: transform, opacity, filter;
   transform-origin: 50% 42%;
+  perspective: 1200px;
+}
+
+.canary-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  gap: 10px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(4, 10, 20, 0.52);
+  backdrop-filter: blur(14px);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d7fff2;
+  margin: 0 auto 24px;
+  animation: heroEntryDown 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-wordmark {
   margin: 0;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.015em;
+  gap: 0.04em;
   font-size: clamp(3.6rem, 11.5vw, 9.6rem);
   line-height: 0.94;
   font-weight: 800;
@@ -380,6 +405,7 @@ img {
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 18px 50px rgba(0, 224, 255, 0.24));
+  animation: heroZoomEntry 1100ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
 }
 
 .hero-logo-a {
@@ -387,7 +413,35 @@ img {
   width: auto;
   object-fit: contain;
   transform: translateY(-0.04em);
+  margin-right: -0.04em;
   filter: drop-shadow(0 0 26px rgba(16, 255, 178, 0.48)) drop-shadow(0 0 54px rgba(0, 224, 255, 0.3));
+}
+
+.hero-subtitle {
+  animation: heroEntryUp 950ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+.hero-actions {
+  animation: heroEntryUp 950ms cubic-bezier(0.22, 1, 0.36, 1) 310ms both;
+}
+
+.hero-meta, .scroll-rail {
+  animation: heroEntryUp 950ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+}
+
+@keyframes heroZoomEntry {
+  0% { opacity: 0; transform: scale(1.16) translateY(18px); filter: blur(12px) drop-shadow(0 0 0 transparent); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0) drop-shadow(0 18px 50px rgba(0, 224, 255, 0.24)); }
+}
+
+@keyframes heroEntryDown {
+  0% { opacity: 0; transform: translateY(-18px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes heroEntryUp {
+  0% { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 .hero-subtitle {
@@ -448,35 +502,48 @@ img {
   100% { transform: translateY(100%); }
 }
 
-/* ---- Open Architectural Manifesto Strip (No Boxes!) ---- */
-.manifesto {
-  padding: 96px 0;
+/* ---- Sticky Full-Viewport Cinematic Manifesto Scene (Zoom-In -> Hold -> Zoom-Out Exit) ---- */
+.manifesto-scene {
+  position: relative;
+  min-height: 165vh;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(2, 5, 12, 0.25) 0%, rgba(2, 5, 12, 0.62) 100%);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(2, 5, 12, 0.2) 0%, rgba(2, 5, 12, 0.56) 50%, rgba(2, 5, 12, 0.28) 100%);
+}
+
+.manifesto-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  overflow: hidden;
 }
 
 .manifesto-inner {
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
   text-align: center;
+  will-change: transform, opacity, filter;
+  transform-origin: 50% 50%;
 }
 
 .manifesto-kicker {
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--emerald);
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .manifesto-statement {
   margin: 0;
-  font-size: clamp(1.7rem, 4.1vw, 3.3rem);
+  font-size: clamp(1.8rem, 4.4vw, 3.6rem);
   font-weight: 600;
-  line-height: 1.22;
+  line-height: 1.18;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
@@ -488,7 +555,7 @@ img {
   color: transparent;
 }
 
-/* ---- Editorial Capability Chapters (Hairline Flow — Zero Cookie-Cutter Boxes) ---- */
+/* ---- Editorial Capability Chapters with Scroll-Driven 3D Zoom & Tilt ---- */
 .chapters {
   padding: 40px 0 80px;
 }
@@ -497,10 +564,107 @@ img {
   position: relative;
   display: grid;
   grid-template-columns: 90px minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 36px;
+  gap: 42px;
   align-items: center;
-  padding: 68px 0;
+  min-height: 82vh;
+  padding: 90px 0;
   border-bottom: 1px solid var(--line);
+  perspective: 1400px;
+}
+
+.chapter--reverse .chapter-copy {
+  order: 3;
+}
+.chapter--reverse .chapter-visual {
+  order: 2;
+}
+
+.chapter-copy,
+.chapter-visual,
+.chapter-index {
+  will-change: transform, opacity, filter;
+}
+
+/* ---- Monumental Download Finale with Zoom-Out Portal Arrival ---- */
+.finale-scene {
+  position: relative;
+  min-height: 110vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 110px 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.finale-portal {
+  position: absolute;
+  width: min(760px, 90vw);
+  height: min(760px, 90vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 255, 178, 0.16) 0%, rgba(0, 224, 255, 0.08) 38%, transparent 72%);
+  filter: blur(48px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.finale-inner {
+  position: relative;
+  z-index: 2;
+  will-change: transform, opacity, filter;
+}
+
+.finale-inner h2 {
+  margin: 0 auto;
+  max-width: 780px;
+  font-size: clamp(2.4rem, 6.4vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.finale-inner p {
+  margin: 22px auto 0;
+  max-width: 560px;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+
+/* ---- Minimal Right-Edge Scene Navigator Rail ---- */
+.scene-rail {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.scene-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  background: transparent;
+  transition: transform 240ms ease, background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.scene-dot:hover,
+.scene-dot.is-active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  transform: scale(1.45);
+  box-shadow: 0 0 14px rgba(16, 255, 178, 0.8);
+}
+
+@media (max-width: 900px) {
+  .scene-rail { display: none; }
+  .chapter--reverse .chapter-copy,
+  .chapter--reverse .chapter-visual { order: initial; }
 }
 
 .chapter-index {

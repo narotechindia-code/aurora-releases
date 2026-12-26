@@ -20,6 +20,16 @@
     <div class="film-grain" aria-hidden="true"></div>
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
+    <!-- Minimal Cinematic Scene Rail -->
+    <nav class="scene-rail" aria-label="Scene navigation">
+      <a href="#top" class="scene-dot is-active" data-scene-target="top" aria-label="Hero scene"></a>
+      <a href="#experience" class="scene-dot" data-scene-target="experience" aria-label="Manifesto scene"></a>
+      <a href="#chapter-1" class="scene-dot" data-scene-target="chapter-1" aria-label="Browser chapter"></a>
+      <a href="#chapter-2" class="scene-dot" data-scene-target="chapter-2" aria-label="Voice chapter"></a>
+      <a href="#chapter-3" class="scene-dot" data-scene-target="chapter-3" aria-label="Shell chapter"></a>
+      <a href="#download" class="scene-dot" data-scene-target="download" aria-label="Download scene"></a>
+    </nav>
+
     <div class="site-wrap">
       <header class="site-header">
         <div class="container">
@@ -55,7 +65,7 @@
 
       <main>
         <!-- Monumental Full-Viewport Hero -->
-        <section class="hero">
+        <section id="top" class="hero">
           <div class="container hero-cinematic">
             <div class="canary-label">
               <span class="canary-pulse" aria-hidden="true"></span>
@@ -98,13 +108,15 @@
           </div>
         </section>
 
-        <!-- Seamless Editorial Manifesto Strip -->
-        <section id="experience" class="manifesto">
-          <div class="container manifesto-inner reveal">
-            <div class="manifesto-kicker">By Narotech Studio</div>
-            <p class="manifesto-statement">
-              Stop switching windows. Watch Aurora <span>see your screen, speak naturally, guide every click,</span> and review code right beside you.
-            </p>
+        <!-- Sticky Full-Viewport Cinematic Manifesto Scene -->
+        <section id="experience" class="manifesto-scene">
+          <div class="manifesto-sticky">
+            <div class="container manifesto-inner" data-cinema="manifesto">
+              <div class="manifesto-kicker">By Narotech Studio</div>
+              <p class="manifesto-statement">
+                Stop switching windows. Watch Aurora <span>see your screen, speak naturally, guide every click,</span> and review code right beside you.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -131,7 +143,7 @@
         <!-- Open Hairline Chapters (Zero Simple Boxes!) -->
         <section class="chapters">
           <div class="container">
-            <article class="chapter reveal">
+            <article id="chapter-1" class="chapter" data-cinema="chapter" data-dir="left">
               <div class="chapter-index">01</div>
               <div class="chapter-copy">
                 <h2>A browser that moves with your thoughts</h2>
@@ -157,7 +169,7 @@
               </div>
             </article>
 
-            <article class="chapter reveal">
+            <article id="chapter-2" class="chapter chapter--reverse" data-cinema="chapter" data-dir="right">
               <div class="chapter-index">02</div>
               <div class="chapter-copy">
                 <h2>Spoken conversation right above your input</h2>
@@ -176,7 +188,7 @@
               </div>
             </article>
 
-            <article class="chapter reveal">
+            <article id="chapter-3" class="chapter" data-cinema="chapter" data-dir="zoom">
               <div class="chapter-index">03</div>
               <div class="chapter-copy">
                 <h2>Live file diffs, multi-tab shell, total control</h2>
@@ -199,9 +211,10 @@
           </div>
         </section>
 
-        <!-- Monumental Finale Download -->
-        <section id="download" class="finale">
-          <div class="container reveal">
+        <!-- Monumental Finale Download Portal -->
+        <section id="download" class="finale-scene" data-cinema="finale">
+          <div class="finale-portal" aria-hidden="true"></div>
+          <div class="container finale-inner">
             <h2>Step beneath the sky.</h2>
             <p>
               Install Aurora Canary on Windows. Newer installers update existing copies cleanly in place, refresh your desktop shortcut, and preserve your private local workspace.
