@@ -9,27 +9,26 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="sky-stage" aria-hidden="true">
-      <div class="starfield"></div>
-      <div class="aurora-layer aurora-layer--far"></div>
-      <div class="aurora-vignette"></div>
-    </div>
+    <canvas id="aurora-canvas" aria-hidden="true"></canvas>
+    <div class="film-grain" aria-hidden="true"></div>
     <div class="site-wrap">
       <header class="site-header">
-        <div class="container nav-bar">
-          <a href="./" class="brand-link" aria-label="Aurora home">
-            <img src="./assets/aurora-logo.png" alt="Aurora logo" width="34" height="34" class="brand-logo" />
-            <span>Aurora</span>
-          </a>
+        <div class="container">
+          <div class="nav-pill">
+            <a href="./" class="brand-link" aria-label="Aurora home">
+              <img src="./assets/aurora-logo.png" alt="Aurora logo" width="30" height="30" class="brand-logo" />
+              <span>Aurora</span>
+            </a>
+          </div>
         </div>
       </header>
       <main class="hero">
         <div class="container">
-          <h1>Lost in the sky.</h1>
-          <p class="hero-lead">The page you were looking for could not be found.</p>
+          <h1 class="hero-wordmark" style="font-size:clamp(3rem,8vw,6rem)">404</h1>
+          <p class="hero-subtitle">The page you were looking for drifted out of view.</p>
           <div class="hero-actions">
             <a href="./" class="btn btn-primary">Return Home</a>
-            <a href="mailto:contact@narotech.in" class="btn btn-glass">Contact Support</a>
+            <a href="mailto:contact@narotech.in" class="btn btn-ghost">Contact Support</a>
           </div>
         </div>
       </main>
@@ -59,6 +58,7 @@
         </div>
       </footer>
     </div>
+    <script src="./aurora-canvas.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

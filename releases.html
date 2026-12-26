@@ -4,58 +4,55 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Releases | Aurora</title>
-    <meta name="description" content="Download official Aurora beta builds and view release history from Narotech Studio." />
+    <meta name="description" content="Download official Aurora Beta & Canary builds and view release history from Narotech Studio." />
     <link rel="canonical" href="https://narotechindia-code.github.io/aurora-releases/releases" />
     <link rel="icon" href="./assets/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="sky-stage" aria-hidden="true">
-      <div class="starfield starfield--far"></div>
-      <div class="starfield"></div>
-      <div class="aurora-layer aurora-layer--far"></div>
-      <div class="aurora-layer aurora-layer--mid"></div>
-      <div class="aurora-vignette"></div>
-    </div>
+    <canvas id="aurora-canvas" aria-hidden="true"></canvas>
+    <div class="film-grain" aria-hidden="true"></div>
 
     <div class="site-wrap">
       <header class="site-header">
-        <div class="container nav-bar">
-          <a href="./" class="brand-link" aria-label="Aurora home">
-            <img src="./assets/aurora-logo.png" alt="Aurora logo" width="34" height="34" class="brand-logo" />
-            <span>Aurora</span>
-          </a>
+        <div class="container">
+          <div class="nav-pill">
+            <a href="./" class="brand-link" aria-label="Aurora home">
+              <img src="./assets/aurora-logo.png" alt="Aurora logo" width="30" height="30" class="brand-logo" />
+              <span>Aurora</span>
+            </a>
 
-          <nav class="nav-links" aria-label="Primary navigation">
-            <a href="./index.html#capabilities" class="nav-link">Capabilities</a>
-            <a href="./index.html#download" class="nav-link">Download</a>
-            <a href="./releases.html" class="nav-link">Releases</a>
-            <a href="mailto:contact@narotech.in" class="btn btn-glass">Contact</a>
-          </nav>
-
-          <details class="mobile-menu">
-            <summary aria-label="Toggle navigation menu">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              </svg>
-            </summary>
-            <div class="mobile-menu-panel">
-              <a href="./index.html#capabilities" class="nav-link">Capabilities</a>
+            <nav class="nav-links" aria-label="Primary navigation">
+              <a href="./index.html#experience" class="nav-link">Experience</a>
               <a href="./index.html#download" class="nav-link">Download</a>
               <a href="./releases.html" class="nav-link">Releases</a>
-              <a href="mailto:contact@narotech.in" class="nav-link">Contact</a>
-            </div>
-          </details>
+              <a href="mailto:contact@narotech.in" class="btn btn-ghost btn-nav">Contact</a>
+            </nav>
+
+            <details class="mobile-menu">
+              <summary aria-label="Toggle navigation menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </summary>
+              <div class="mobile-menu-panel">
+                <a href="./index.html#experience" class="nav-link">Experience</a>
+                <a href="./index.html#download" class="nav-link">Download</a>
+                <a href="./releases.html" class="nav-link">Releases</a>
+                <a href="mailto:contact@narotech.in" class="nav-link">Contact</a>
+              </div>
+            </details>
+          </div>
         </div>
       </header>
 
       <main class="section">
         <div class="container">
           <div class="section-head">
-            <div class="section-eyebrow">Updates</div>
-            <h1>Aurora Releases</h1>
-            <p>Install the latest beta directly over any existing copy to update cleanly and keep your local data intact.</p>
+            <div class="manifesto-kicker">Updates</div>
+            <h1>Releases</h1>
+            <p class="hero-subtitle">Run any newer installer to update Aurora cleanly in place while preserving your local workspace.</p>
           </div>
 
           <div class="release-list">
@@ -63,20 +60,20 @@
             <article class="release-card">
               <div class="release-head">
                 <div>
-                  <h2>Aurora Beta</h2>
+                  <h2>Aurora v1.0.0</h2>
                   <p class="size-chip">Windows Setup Installer</p>
                 </div>
-                <span class="release-badge">Latest Beta</span>
+                <span class="release-badge">Beta &amp; Canary Build</span>
               </div>
-              <p>Includes live screen sharing with neon boxes, inline voice conversations, animated browser cursor actions, diff review, and multi-tab shell control.</p>
-              <div class="hero-actions" style="justify-content:flex-start;margin-top:16px">
+              <p>Live animated browser cursor &amp; highlights, inline voice with local playback, multi-tab shell, dynamic model logos, and diff review.</p>
+              <div class="hero-actions" style="justify-content:flex-start;margin-top:20px">
                 <a
                   href="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe"
                   data-beta-download
                   data-download-url="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe"
                   class="btn btn-primary"
                 >
-                  Download Windows Installer
+                  Download Canary
                 </a>
               </div>
             </article>
@@ -130,14 +127,15 @@
             </svg>
           </button>
         </div>
-        <p>You are about to download an early <strong>Beta &amp; Canary Build</strong> of Aurora. Features are actively evolving and rough edges may appear.</p>
+        <p>You are about to download an early <strong>Beta &amp; Canary Build</strong> of Aurora. Features are actively evolving and experimental workflows may change.</p>
         <div class="modal-actions">
-          <button type="button" id="beta-cancel" class="btn btn-glass">Cancel</button>
-          <a id="beta-confirm-download" href="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe" class="btn btn-warn">I Understand â€” Download Beta</a>
+          <button type="button" id="beta-cancel" class="btn btn-ghost">Cancel</button>
+          <a id="beta-confirm-download" href="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe" class="btn btn-warn">I Understand â€” Download Canary</a>
         </div>
       </div>
     </div>
 
+    <script src="./aurora-canvas.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>
