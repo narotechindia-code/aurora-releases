@@ -5,6 +5,36 @@ document.addEventListener("contextmenu", function (e) {
 });
 
 (function () {
+  // -1. Theme management (default: Light Arctic Daylight, toggleable to Aurora Night)
+  const themeBtn = document.getElementById("theme-toggle");
+  function applyTheme(next) {
+    const t = next === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    try {
+      window.localStorage.setItem("aurora_web_theme", t);
+    } catch {
+      // ignore
+    }
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+      themeBtn.setAttribute("title", t === "dark" ? "Light theme" : "Dark theme");
+    }
+  }
+  const initialTheme = (() => {
+    try {
+      return window.localStorage.getItem("aurora_web_theme") === "dark" ? "dark" : "light";
+    } catch {
+      return "light";
+    }
+  })();
+  applyTheme(initialTheme);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+  }
+
   // 0. Smooth Fluid Dual Hexagon Trace Preloader (never flashes suddenly)
   const hexLoader = document.getElementById("hex-loader");
   if (hexLoader) {

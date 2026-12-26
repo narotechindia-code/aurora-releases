@@ -116,22 +116,30 @@
 
   let t = 0;
   function renderFrame() {
+    const isLight = document.documentElement.getAttribute("data-theme") !== "dark";
     mouseX += (targetMouseX - mouseX) * 0.035;
     mouseY += (targetMouseY - mouseY) * 0.035;
     const px = (mouseX - 0.5) * 2;
     const py = (mouseY - 0.5) * 2;
 
-    // Deep atmospheric arctic night wash
+    // Deep atmospheric arctic sky (daylight alabaster in light theme, night obsidian in dark)
     ctx.clearRect(0, 0, width, height);
     const bg = ctx.createLinearGradient(0, 0, 0, height);
-    bg.addColorStop(0, "#02050c");
-    bg.addColorStop(0.38, "#040c18");
-    bg.addColorStop(0.75, "#030711");
-    bg.addColorStop(1, "#010308");
+    if (isLight) {
+      bg.addColorStop(0, "#eef7fb");
+      bg.addColorStop(0.45, "#f4f9fc");
+      bg.addColorStop(0.82, "#f7f5ff");
+      bg.addColorStop(1, "#ffffff");
+    } else {
+      bg.addColorStop(0, "#02050c");
+      bg.addColorStop(0.38, "#040c18");
+      bg.addColorStop(0.75, "#030711");
+      bg.addColorStop(1, "#010308");
+    }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle deep-horizon ambient glow behind waves
+    // Subtle horizon ambient glow behind curtains
     const amb = ctx.createRadialGradient(
       width * (0.5 + px * 0.06),
       height * (0.28 + py * 0.04),
@@ -140,13 +148,19 @@
       height * 0.36,
       width * 0.75
     );
-    amb.addColorStop(0, "rgba(16, 230, 172, 0.14)");
-    amb.addColorStop(0.45, "rgba(18, 86, 170, 0.09)");
-    amb.addColorStop(1, "rgba(2, 4, 10, 0)");
+    if (isLight) {
+      amb.addColorStop(0, "rgba(0, 200, 148, 0.16)");
+      amb.addColorStop(0.45, "rgba(0, 174, 239, 0.12)");
+      amb.addColorStop(1, "rgba(255, 255, 255, 0)");
+    } else {
+      amb.addColorStop(0, "rgba(16, 230, 172, 0.14)");
+      amb.addColorStop(0.45, "rgba(18, 86, 170, 0.09)");
+      amb.addColorStop(1, "rgba(2, 4, 10, 0)");
+    }
     ctx.fillStyle = amb;
     ctx.fillRect(0, 0, width, height);
 
-    // 1. Twinkling parallax starfield
+    // 1. Twinkling parallax starfield (subtle crystalline glints in light mode)
     ctx.globalCompositeOperation = "source-over";
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
@@ -156,12 +170,15 @@
       if (sy < -10 || sy > height + 10) continue;
       ctx.beginPath();
       ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(220, 240, 255, ${(s.alpha * twinkle).toFixed(3)})`;
+      ctx.fillStyle = isLight
+        ? `rgba(14, 116, 144, ${(s.alpha * twinkle * 0.28).toFixed(3)})`
+        : `rgba(220, 240, 255, ${(s.alpha * twinkle).toFixed(3)})`;
       ctx.fill();
     }
 
-    // 2. Real-time undulating Aurora Borealis particle curtains (additive glow)
-    ctx.globalCompositeOperation = "lighter";
+    // 2. Real-time undulating Aurora Borealis particle curtains
+    ctx.globalCompositeOperation = isLight ? "source-over" : "lighter";
+    const lightBoost = isLight ? 0.82 : 1.0;
     for (let rIdx = 0; rIdx < RIBBONS.length; rIdx++) {
       const rib = RIBBONS[rIdx];
       const curtainH = rib.height * height;
@@ -176,23 +193,26 @@
         const fold = 0.5 + 0.5 * Math.sin(u * 14 + t * 0.7 + rIdx * 2.1);
         const flare = 0.45 + 0.55 * Math.cos(u * 7.5 - t * 0.48 + rIdx * 1.3);
         const colH = curtainH * (0.55 + fold * 0.75);
-        const rgb = mix(rib.hueA, rib.hueB, 0.5 + 0.5 * Math.sin(u * 5.2 + t * 0.35 + rIdx));
-        const colAlpha = rib.alpha * flare * Math.sin(u * Math.PI);
+        const rawRgb = mix(rib.hueA, rib.hueB, 0.5 + 0.5 * Math.sin(u * 5.2 + t * 0.35 + rIdx));
+        const rgb = isLight
+          ? [Math.round(rawRgb[0] * 0.72), Math.round(rawRgb[1] * 0.74), Math.round(rawRgb[2] * 0.82)]
+          : rawRgb;
+        const colAlpha = rib.alpha * flare * Math.sin(u * Math.PI) * lightBoost;
 
         if (colAlpha < 0.008) continue;
 
         // Vertical ionized light ray curtain
         const grad = ctx.createLinearGradient(x, yBase - colH * 0.85, x, yBase + colH * 0.25);
         grad.addColorStop(0, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`);
-        grad.addColorStop(0.55, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(colAlpha * 0.36).toFixed(4)})`);
-        grad.addColorStop(0.84, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(colAlpha * 0.88).toFixed(4)})`);
+        grad.addColorStop(0.55, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(colAlpha * 0.34).toFixed(4)})`);
+        grad.addColorStop(0.84, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(colAlpha * 0.82).toFixed(4)})`);
         grad.addColorStop(1, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`);
 
         const rayW = Math.max(4, (width / stepCount) * 2.9);
         ctx.fillStyle = grad;
         ctx.fillRect(x - rayW * 0.5, yBase - colH * 0.85, rayW, colH * 1.1);
 
-        // Shimmering particle dots riding the glowing lower edge of the wave
+        // Shimmering particle dots riding the glowing lower edge of the curtain
         if (i % 2 === 0) {
           const dotOffset = Math.sin(t * 2.1 + i * 0.7 + rIdx) * 14;
           const dotSize = 0.85 + fold * 1.35 * rib.depth;
@@ -204,10 +224,12 @@
         // Higher rare wispy sparkle particles floating upward
         if (i % 7 === 0) {
           const lift = ((t * 18 + i * 29) % (colH * 0.75));
-          const sparkleA = colAlpha * 1.5 * (1 - lift / (colH * 0.75));
+          const sparkleA = colAlpha * 1.45 * (1 - lift / (colH * 0.75));
           ctx.beginPath();
           ctx.arc(x + Math.sin(t + i) * 6, yBase - lift, 0.9 + (i % 3) * 0.35, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(210, 255, 245, ${Math.min(0.55, sparkleA).toFixed(3)})`;
+          ctx.fillStyle = isLight
+            ? `rgba(14, 165, 233, ${Math.min(0.45, sparkleA).toFixed(3)})`
+            : `rgba(210, 255, 245, ${Math.min(0.55, sparkleA).toFixed(3)})`;
           ctx.fill();
         }
       }
@@ -227,7 +249,7 @@
       const my = m.y * height + py * m.z * 18;
       const pulse = 0.7 + 0.3 * Math.sin(t * 1.2 + m.phase);
       const rg = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 2.6);
-      rg.addColorStop(0, `rgba(${m.color}, ${(m.alpha * pulse).toFixed(3)})`);
+      rg.addColorStop(0, `rgba(${m.color}, ${(m.alpha * pulse * (isLight ? 0.6 : 1)).toFixed(3)})`);
       rg.addColorStop(1, `rgba(${m.color}, 0)`);
       ctx.fillStyle = rg;
       ctx.beginPath();
@@ -237,11 +259,17 @@
 
     ctx.globalCompositeOperation = "source-over";
 
-    // Subtle soft atmospheric vignette so text stays razor legible
+    // Subtle atmospheric vignette matching active theme
     const vig = ctx.createLinearGradient(0, 0, 0, height);
-    vig.addColorStop(0, "rgba(2, 5, 12, 0.28)");
-    vig.addColorStop(0.5, "rgba(2, 5, 12, 0.16)");
-    vig.addColorStop(1, "rgba(2, 4, 10, 0.86)");
+    if (isLight) {
+      vig.addColorStop(0, "rgba(244, 249, 252, 0.14)");
+      vig.addColorStop(0.55, "rgba(244, 249, 252, 0.08)");
+      vig.addColorStop(1, "rgba(255, 255, 255, 0.78)");
+    } else {
+      vig.addColorStop(0, "rgba(2, 5, 12, 0.28)");
+      vig.addColorStop(0.5, "rgba(2, 5, 12, 0.16)");
+      vig.addColorStop(1, "rgba(2, 4, 10, 0.86)");
+    }
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, width, height);
 
