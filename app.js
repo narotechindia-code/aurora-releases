@@ -5,6 +5,40 @@ document.addEventListener("contextmenu", function (e) {
 });
 
 (function () {
+  // 0. Smooth Fluid Dual Hexagon Trace Preloader (never flashes suddenly)
+  const hexLoader = document.getElementById("hex-loader");
+  if (hexLoader) {
+    const startMs = Date.now();
+    const minDisplayMs = 1150;
+    const maxDisplayMs = 2400;
+    let dismissed = false;
+
+    function dismissLoader() {
+      if (dismissed) return;
+      dismissed = true;
+      hexLoader.classList.add("is-done");
+      hexLoader.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("is-loading");
+      window.setTimeout(function () {
+        if (hexLoader.parentNode) hexLoader.parentNode.removeChild(hexLoader);
+      }, 820);
+    }
+
+    function scheduleDismiss() {
+      const wait = Math.max(0, minDisplayMs - (Date.now() - startMs));
+      window.setTimeout(dismissLoader, wait);
+    }
+
+    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    const pageReady =
+      document.readyState === "complete"
+        ? Promise.resolve()
+        : new Promise(function (resolve) { window.addEventListener("load", resolve, { once: true }); });
+
+    Promise.all([fontsReady, pageReady]).then(scheduleDismiss);
+    window.setTimeout(dismissLoader, maxDisplayMs);
+  }
+
   // 1. Hollywood-Grade Scroll Choreography (zoom-in entries, zoom-out exits, 3D perspective tilts, sticky scenes)
   const progressBar = document.getElementById("scroll-progress");
   const heroInner = document.querySelector(".hero-cinematic");

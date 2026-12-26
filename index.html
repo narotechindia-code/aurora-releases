@@ -14,7 +14,33 @@
     <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
+  <body class="is-loading">
+    <!-- Dual Hexagon Trace Aurora Loading Screen -->
+    <div id="hex-loader" class="hex-loader" role="status" aria-label="Loading Aurora">
+      <div class="hex-loader-stage">
+        <div class="hex-loader-glow" aria-hidden="true"></div>
+        <svg class="hex-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="hexGradOuter" x1="10%" y1="0%" x2="90%" y2="100%">
+              <stop offset="0%" stop-color="#10ffb2" />
+              <stop offset="52%" stop-color="#00e0ff" />
+              <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+            <linearGradient id="hexGradInner" x1="90%" y1="0%" x2="10%" y2="100%">
+              <stop offset="0%" stop-color="#a855f7" />
+              <stop offset="50%" stop-color="#00e0ff" />
+              <stop offset="100%" stop-color="#10ffb2" />
+            </linearGradient>
+          </defs>
+          <polygon points="60,10 103,35 103,85 60,110 17,85 17,35" stroke-width="2" stroke-linejoin="round" class="hex-track" />
+          <polygon points="60,26 89,43 89,77 60,94 31,77 31,43" stroke-width="1.6" stroke-linejoin="round" class="hex-track" />
+          <polygon points="60,10 103,35 103,85 60,110 17,85 17,35" stroke="url(#hexGradOuter)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="hex-trace-outer" />
+          <polygon points="60,26 89,43 89,77 60,94 31,77 31,43" stroke="url(#hexGradInner)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="hex-trace-inner" />
+          <circle cx="60" cy="60" r="3.6" fill="#10ffb2" class="hex-core" />
+        </svg>
+      </div>
+    </div>
+
     <!-- Real-Time Volumetric Aurora Borealis Particle Wave Sky -->
     <canvas id="aurora-canvas" aria-hidden="true"></canvas>
     <div class="film-grain" aria-hidden="true"></div>
