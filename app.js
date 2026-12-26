@@ -325,6 +325,76 @@ document.addEventListener("contextmenu", function (e) {
     }
   });
 
+  // 4. Fisheye Lens Trace Cursor UI (expands into circular optical glass lens while scrolling)
+  const lensDot = document.getElementById("lens-dot");
+  const lensRing = document.getElementById("lens-ring");
+  const finePointer =
+    window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+
+  if (lensDot && lensRing && finePointer && !reducedMotion) {
+    let tx = window.innerWidth * 0.5;
+    let ty = window.innerHeight * 0.5;
+    let rx = tx;
+    let ry = ty;
+    let visible = false;
+    let scrollIdleTimer = null;
+    let fisheyeActive = false;
+    let lastSy = window.scrollY;
+    let scrollVel = 0;
+
+    function tickLens() {
+      rx += (tx - rx) * 0.16;
+      ry += (ty - ry) * 0.16;
+      scrollVel *= 0.88;
+      const stretch = fisheyeActive ? Math.min(0.24, Math.abs(scrollVel) * 0.004) : 0;
+      const sx = (1 - stretch * 0.35).toFixed(3);
+      const sy = (1 + stretch).toFixed(3);
+      lensDot.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0)";
+      lensRing.style.transform =
+        "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0) scale(" + sx + "," + sy + ")";
+      window.requestAnimationFrame(tickLens);
+    }
+
+    window.addEventListener("pointermove", function (e) {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!visible) {
+        visible = true;
+        lensDot.classList.add("is-visible");
+        lensRing.classList.add("is-visible");
+      }
+      const interactive = e.target && e.target.closest ? e.target.closest("a, button, summary, label, input") : null;
+      lensRing.classList.toggle("is-hover", !!interactive && !fisheyeActive);
+    }, { passive: true });
+
+    document.addEventListener("mouseleave", function () {
+      visible = false;
+      lensDot.classList.remove("is-visible");
+      lensRing.classList.remove("is-visible");
+    });
+
+    window.addEventListener("scroll", function () {
+      const cur = window.scrollY;
+      scrollVel = cur - lastSy;
+      lastSy = cur;
+      if (!visible) {
+        visible = true;
+        lensDot.classList.add("is-visible");
+        lensRing.classList.add("is-visible");
+      }
+      fisheyeActive = true;
+      lensRing.classList.remove("is-hover");
+      lensRing.classList.add("is-fisheye");
+      if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = window.setTimeout(function () {
+        fisheyeActive = false;
+        lensRing.classList.remove("is-fisheye");
+      }, 320);
+    }, { passive: true });
+
+    window.requestAnimationFrame(tickLens);
+  }
+
   // 3. Dynamic public release URL & MB size updater
   function formatBytes(bytes) {
     if (!Number.isFinite(bytes) || bytes <= 0) return "";
