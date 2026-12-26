@@ -2,7 +2,7 @@
 
 Official public download repository for **Aurora** by [Narotech Studio](https://narotech.in).
 
-> **Early Beta & Unfinished Build:** Features are actively evolving. Please review automated actions before approving them.
+> **Early Beta & Canary Build:** Features are actively evolving. Please review automated actions before approving them.
 
 ## Download
 - Latest Windows Installer: [Aurora-Setup-1.0.0.exe](https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe)
