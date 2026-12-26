@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" oncontextmenu="return false">
   <head>
     <meta charset="UTF-8" />
@@ -13,6 +13,7 @@
   <body>
     <canvas id="aurora-canvas" aria-hidden="true"></canvas>
     <div class="film-grain" aria-hidden="true"></div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
     <div class="site-wrap">
       <header class="site-header">
@@ -127,10 +128,32 @@
             </svg>
           </button>
         </div>
-        <p>You are about to download an early <strong>Beta &amp; Canary Build</strong> of Aurora. Features are actively evolving and experimental workflows may change.</p>
+        <p>Please read the entire <strong>Beta &amp; Canary Build</strong> notice below before downloading Aurora.</p>
+        <div class="modal-terms-wrap">
+          <div id="beta-terms-progress" class="modal-terms-progress" aria-hidden="true"></div>
+          <div id="beta-terms-box" class="modal-terms-box" tabindex="0" role="region" aria-label="Beta and Canary notice">
+            <div><h3>1. Early Canary &amp; Experimental Status</h3><p>Features, voice accuracy, browser cursor control, and polish are actively evolving between builds.</p></div>
+            <div><h3>2. Review Automated Actions</h3><p>Verify commands, code diffs, and automated actions before approving them. Press Esc anytime to stop active desktop control.</p></div>
+            <div><h3>3. Voice &amp; Hardware Notes</h3><p>Built-in local speech recognition works offline and depends on microphone quality and ambient noise. You can select specific devices and run Mic/Speaker tests inside Settings &rarr; Voice.</p></div>
+            <div><h3>4. Bring Your Own Keys &amp; Privacy</h3><p>API keys you configure are encrypted locally on your device. Capabilities such as image analysis depend on the specific model endpoint you connect.</p></div>
+            <div><h3>5. Backups &amp; No Warranty</h3><p>This Canary build is provided as-is without warranty of uninterrupted operation. Back up important project files before running automated edits or shell commands.</p></div>
+            <div><h3>6. Support &amp; Feedback</h3><p>Questions, bug reports, or safety concerns? Reach Narotech Studio anytime at <a href="mailto:contact@narotech.in">contact@narotech.in</a>.</p></div>
+          </div>
+        </div>
+        <p id="beta-scroll-hint" class="modal-scroll-hint" role="status">Scroll to the bottom of the notice to continue.</p>
+        <label id="beta-agree-label" class="modal-agree" for="beta-agree-check">
+          <input type="checkbox" id="beta-agree-check" disabled />
+          <span class="agree-box" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg>
+          </span>
+          <span>I have read this Beta &amp; Canary Build notice and understand the experimental risks.</span>
+        </label>
         <div class="modal-actions">
           <button type="button" id="beta-cancel" class="btn btn-ghost">Cancel</button>
-          <a id="beta-confirm-download" href="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe" class="btn btn-warn">I Understand â€” Download Canary</a>
+          <a id="beta-confirm-download" href="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe" class="btn btn-warn" hidden aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" /></svg>
+            <span>I Understand &mdash; Download Canary</span>
+          </a>
         </div>
       </div>
     </div>

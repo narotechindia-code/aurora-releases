@@ -1,4 +1,4 @@
-﻿@font-face {
+@font-face {
   font-family: "Poppins";
   src: url("./fonts/poppins-400.woff2") format("woff2");
   font-weight: 400;
@@ -329,17 +329,65 @@ img {
   50% { opacity: 1; transform: scale(1.25); }
 }
 
+/* ---- Custom Luminous Dark Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #02050c;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(16, 255, 178, 0.55), rgba(0, 224, 255, 0.55));
+  border-radius: 999px;
+  border: 2px solid #02050c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(16, 255, 178, 0.85), rgba(0, 224, 255, 0.85));
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--violet));
+  box-shadow: 0 0 12px rgba(0, 224, 255, 0.7);
+  pointer-events: none;
+}
+
+.hero-cinematic {
+  will-change: transform, opacity, filter;
+  transform-origin: 50% 42%;
+}
+
 .hero-wordmark {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.015em;
   font-size: clamp(3.6rem, 11.5vw, 9.6rem);
-  line-height: 0.92;
+  line-height: 0.94;
   font-weight: 800;
   letter-spacing: -0.055em;
-  background: linear-gradient(180deg, #ffffff 0%, #dcfef3 48%, rgba(155, 232, 255, 0.78) 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #dcfef3 48%, rgba(155, 232, 255, 0.82) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 18px 50px rgba(0, 224, 255, 0.22));
+  filter: drop-shadow(0 18px 50px rgba(0, 224, 255, 0.24));
+}
+
+.hero-logo-a {
+  height: 0.88em;
+  width: auto;
+  object-fit: contain;
+  transform: translateY(-0.04em);
+  filter: drop-shadow(0 0 26px rgba(16, 255, 178, 0.48)) drop-shadow(0 0 54px rgba(0, 224, 255, 0.3));
 }
 
 .hero-subtitle {
@@ -440,7 +488,7 @@ img {
   color: transparent;
 }
 
-/* ---- Editorial Capability Chapters (Hairline Flow â€” Zero Cookie-Cutter Boxes) ---- */
+/* ---- Editorial Capability Chapters (Hairline Flow — Zero Cookie-Cutter Boxes) ---- */
 .chapters {
   padding: 40px 0 80px;
 }
@@ -802,6 +850,120 @@ img {
   gap: 7px;
 }
 
+.modal-terms-wrap {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(2, 6, 14, 0.76);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.modal-terms-progress {
+  height: 2px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--amber), var(--emerald));
+  transition: transform 80ms linear;
+}
+
+.modal-terms-box {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 16px 18px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.62;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-terms-box h3 {
+  margin: 0 0 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.modal-terms-box p {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.modal-scroll-hint {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #fde68a;
+}
+
+.modal-scroll-hint.is-ready {
+  color: #86efac;
+}
+
+.modal-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 18px;
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+  cursor: not-allowed;
+  opacity: 0.62;
+  transition: opacity 200ms ease, border-color 200ms ease, color 200ms ease, background-color 200ms ease;
+}
+
+.modal-agree.is-unlocked {
+  cursor: pointer;
+  opacity: 1;
+  color: var(--ink);
+  border-color: rgba(16, 255, 178, 0.3);
+  background: rgba(16, 255, 178, 0.06);
+}
+
+.modal-agree input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.agree-box {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  background: rgba(0, 0, 0, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.modal-agree input:checked + .agree-box {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #03110c;
+}
+
+.modal-agree input:focus-visible + .agree-box {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+#beta-confirm-download[hidden] {
+  display: none !important;
+}
+
 .modal-actions {
   display: flex;
   flex-wrap: wrap;
@@ -890,17 +1052,21 @@ img {
   background: rgba(16, 255, 178, 0.12);
 }
 
-/* ---- Pure-CSS Scroll Reveal ---- */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: revealRise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 24%;
-  }
-  @keyframes revealRise {
-    from { opacity: 0; transform: translateY(34px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+/* ---- Cross-Browser Cinematic Scroll Reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(38px) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
 }
 
 /* ---- Mobile ---- */

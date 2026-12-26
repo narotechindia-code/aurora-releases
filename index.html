@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" oncontextmenu="return false">
   <head>
     <meta charset="UTF-8" />
@@ -6,7 +6,7 @@
     <title>Home | Aurora</title>
     <meta name="description" content="Aurora is a calm, multimodal desktop AI workbench by Narotech Studio with live screen vision, inline voice, animated browser cursor control, and local API freedom." />
     <link rel="canonical" href="https://narotechindia-code.github.io/aurora-releases/" />
-    <meta property="og:title" content="Aurora â€” Desktop AI Workbench by Narotech Studio" />
+    <meta property="og:title" content="Aurora — Desktop AI Workbench by Narotech Studio" />
     <meta property="og:description" content="Bring your own cloud or local AI models into one fluid desktop workspace with live vision, voice, animated browser guidance, and multi-tab shell control." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/assets/apple-touch-icon.png" />
@@ -18,6 +18,7 @@
     <!-- Real-Time Volumetric Aurora Borealis Particle Wave Sky -->
     <canvas id="aurora-canvas" aria-hidden="true"></canvas>
     <div class="film-grain" aria-hidden="true"></div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
     <div class="site-wrap">
       <header class="site-header">
@@ -55,13 +56,15 @@
       <main>
         <!-- Monumental Full-Viewport Hero -->
         <section class="hero">
-          <div class="container">
+          <div class="container hero-cinematic">
             <div class="canary-label">
               <span class="canary-pulse" aria-hidden="true"></span>
               <span>Beta &amp; Canary Build</span>
             </div>
 
-            <h1 class="hero-wordmark">Aurora</h1>
+            <h1 class="hero-wordmark" aria-label="Aurora">
+              <img src="./assets/aurora-logo.png" alt="" width="128" height="128" class="hero-logo-a" /><span>urora</span>
+            </h1>
 
             <p class="hero-subtitle">
               A quiet, luminous desktop AI workbench where vision, voice, animated browser guidance, and code move alongside your thoughts.
@@ -85,7 +88,7 @@
             </div>
 
             <p class="hero-meta">
-              Windows Â· <span data-size="windows-setup">Latest Canary</span> Â· Bring your own cloud or local APIs
+              Windows · <span data-size="windows-setup">Latest Canary</span> · Bring your own cloud or local APIs
             </p>
 
             <a href="#experience" class="scroll-rail" aria-label="Scroll to experience">
@@ -159,7 +162,7 @@
               <div class="chapter-copy">
                 <h2>Spoken conversation right above your input</h2>
                 <p>
-                  Talk naturally with automatic barge-in interruption, microphone and speaker device pickers, built-in local voice playback, and instant diagnosticsâ€”without opening distracting popup windows.
+                  Talk naturally with automatic barge-in interruption, microphone and speaker device pickers, built-in local voice playback, and instant diagnostics—without opening distracting popup windows.
                 </p>
               </div>
               <div class="chapter-visual">
@@ -270,15 +273,52 @@
         </div>
 
         <p>
-          You are about to download an early <strong>Beta &amp; Canary Build</strong> of Aurora. Please review before installing:
+          Please read the entire <strong>Beta &amp; Canary Build</strong> notice below before downloading Aurora.
         </p>
 
-        <ul class="modal-list">
-          <li>Features, voice accuracy, and visual polish are actively evolving.</li>
-          <li>You may encounter rough edges, experimental workflows, or unexpected behavior.</li>
-          <li>Always review automated actions before approving them on important files or accounts.</li>
-          <li>Report bugs or feedback directly to <a href="mailto:contact@narotech.in">contact@narotech.in</a>.</li>
-        </ul>
+        <div class="modal-terms-wrap">
+          <div id="beta-terms-progress" class="modal-terms-progress" aria-hidden="true"></div>
+          <div id="beta-terms-box" class="modal-terms-box" tabindex="0" role="region" aria-label="Beta and Canary notice">
+            <div>
+              <h3>1. Early Canary &amp; Experimental Status</h3>
+              <p>Aurora is actively evolving. Features, visual styling, voice transcription accuracy, browser cursor actions, and shortcuts may change or behave unexpectedly between builds.</p>
+            </div>
+            <div>
+              <h3>2. Review Automated Actions</h3>
+              <p>Always verify commands, code diffs, browser clicks, and desktop interactions before approving them. Keep desktop input control turned off when you do not need it, and press Esc anytime to halt active actions.</p>
+            </div>
+            <div>
+              <h3>3. Voice &amp; Hardware Notes</h3>
+              <p>Built-in local speech recognition works offline and varies depending on microphone quality and ambient noise. You can select specific devices and run Mic/Speaker tests inside Settings &rarr; Voice.</p>
+            </div>
+            <div>
+              <h3>4. Bring Your Own Keys &amp; Privacy</h3>
+              <p>API keys you configure are encrypted locally on your device. Capabilities such as image analysis depend on the specific model endpoint you connect.</p>
+            </div>
+            <div>
+              <h3>5. Backups &amp; No Warranty</h3>
+              <p>This Canary build is provided as-is without warranty of uninterrupted operation. Back up important project files before running automated edits or shell commands.</p>
+            </div>
+            <div>
+              <h3>6. Support &amp; Feedback</h3>
+              <p>Questions, bug reports, or safety concerns? Reach Narotech Studio anytime at <a href="mailto:contact@narotech.in">contact@narotech.in</a>.</p>
+            </div>
+          </div>
+        </div>
+
+        <p id="beta-scroll-hint" class="modal-scroll-hint" role="status">
+          Scroll to the bottom of the notice to continue.
+        </p>
+
+        <label id="beta-agree-label" class="modal-agree" for="beta-agree-check">
+          <input type="checkbox" id="beta-agree-check" disabled />
+          <span class="agree-box" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span>I have read this Beta &amp; Canary Build notice and understand the experimental risks.</span>
+        </label>
 
         <div class="modal-actions">
           <button type="button" id="beta-cancel" class="btn btn-ghost">Cancel</button>
@@ -286,8 +326,13 @@
             id="beta-confirm-download"
             href="https://github.com/narotechindia-code/aurora-releases/releases/latest/download/Aurora-Setup-1.0.0.exe"
             class="btn btn-warn"
+            hidden
+            aria-hidden="true"
           >
-            I Understand â€” Download Canary
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" />
+            </svg>
+            <span>I Understand &mdash; Download Canary</span>
           </a>
         </div>
       </div>
